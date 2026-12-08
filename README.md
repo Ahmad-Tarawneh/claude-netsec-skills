@@ -7,7 +7,7 @@ Audit router and firewall configs like a pentester. Build Packet Tracer labs tha
 
 [![Tests](https://github.com/Ahmad-Tarawneh/claude-netsec-skills/actions/workflows/test.yml/badge.svg)](https://github.com/Ahmad-Tarawneh/claude-netsec-skills/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![Claude Skills](https://img.shields.io/badge/Claude-Skills-D97757)
 
@@ -139,7 +139,7 @@ Download `network-config-auditor.skill` and `ccna-lab-builder.skill` from the
 manage skills in Claude's settings. Skills need code execution enabled.
 
 ### Just the scripts
-Every engine is a single-file, standard-library Python 3.9+ script:
+Every engine is a single-file, standard-library Python 3.10+ script:
 ```bash
 python3 skills/network-config-auditor/scripts/audit.py router.cfg
 python3 skills/ccna-lab-builder/scripts/subnet_planner.py 192.168.1.0/24 Sales:50 IT:20 --links 2
@@ -175,7 +175,7 @@ skills/
     ├── scripts/lab_validator.py    # cross-device checks
     ├── references/                 # config blocks, verification, fault catalog, PT notes
     └── examples/two-site-ospf/     # full sample lab (+ a deliberately broken copy)
-tests/                              # 40+ pytest cases, run in CI on Python 3.9-3.13
+tests/                              # 40+ pytest cases, run in CI on Python 3.10-3.13
 ```
 
 ## 🛣️ Roadmap

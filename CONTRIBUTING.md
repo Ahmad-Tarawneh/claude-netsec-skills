@@ -16,7 +16,7 @@ Thanks for helping. Network engineers and students are the best testers for this
 
 ## Ground rules
 - Python standard library only. Users should never need `pip install`.
-- Python 3.9+ compatible.
+- Python 3.10+ compatible.
 - `scripts/ios_parser.py` exists in both skills, because each skill must be self-contained. Edit one copy and copy it to the other. A test checks they match.
 - Keep `SKILL.md` under 500 lines. Put detail in `references/`.
 - After changing a skill, rebuild the packages: `python3 tools/build_skills.py`.

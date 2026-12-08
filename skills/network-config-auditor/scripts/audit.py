@@ -15,7 +15,7 @@ Exit codes
   1  findings at/above --fail-on were found (use this to gate CI)
   2  input could not be read or its format was not recognised
 
-No third-party packages. Python 3.9+.
+No third-party packages. Python 3.10+.
 """
 
 from __future__ import annotations
