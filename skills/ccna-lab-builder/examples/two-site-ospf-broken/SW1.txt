@@ -1,0 +1,59 @@
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+! --- Base config (lab-only passwords: never reuse on real gear) ---
+enable secret class
+service password-encryption
+banner motd # Authorized access only #
+ip domain-name lab.local
+username admin privilege 15 secret cisco
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exec-timeout 10 0
+exit
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 10 0
+exit
+!
+vlan 10
+ name SALES
+vlan 20
+ name IT
+vlan 99
+ name MGMT
+vlan 999
+ name NATIVE-UNUSED
+exit
+!
+interface range FastEthernet0/1 - 10
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+exit
+interface range FastEthernet0/11 - 20
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+exit
+interface GigabitEthernet0/1
+ description Trunk to R1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,99,999
+ switchport nonegotiate
+exit
+!
+interface Vlan99
+ ip address 192.168.10.98 255.255.255.248
+ no shutdown
+exit
+ip default-gateway 192.168.10.1
+end
+copy running-config startup-config

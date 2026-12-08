@@ -1,0 +1,44 @@
+enable
+configure terminal
+hostname R2
+no ip domain-lookup
+! --- Base config (lab-only passwords: never reuse on real gear) ---
+enable secret class
+service password-encryption
+banner motd # Authorized access only #
+ip domain-name lab.local
+username admin privilege 15 secret cisco
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exec-timeout 10 0
+exit
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 10 0
+exit
+!
+interface GigabitEthernet0/0
+ description Branch LAN
+ ip address 172.16.20.1 255.255.255.0
+ ip helper-address 10.0.0.1
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ description Link to R1
+ ip address 10.0.0.2 255.255.255.252
+ no shutdown
+exit
+!
+router ospf 1
+ router-id 2.2.2.2
+ network 172.16.20.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ passive-interface GigabitEthernet0/0
+exit
+end
+copy running-config startup-config

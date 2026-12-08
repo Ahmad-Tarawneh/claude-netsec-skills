@@ -1,0 +1,23 @@
+{
+  "name": "netsec-skills",
+  "owner": {
+    "name": "Ahmad Altarawneh",
+    "url": "https://github.com/Ahmad-Tarawneh"
+  },
+  "metadata": {
+    "description": "Claude skills for network engineers, security students and CCNA learners",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "netsec-skills",
+      "description": "Network config security auditor (Cisco IOS, iptables + manual checklists for ASA, MikroTik, pfSense, FortiGate, Junos) and a CCNA lab builder with exact VLSM planning and cross-device config validation",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/network-config-auditor",
+        "./skills/ccna-lab-builder"
+      ]
+    }
+  ]
+}

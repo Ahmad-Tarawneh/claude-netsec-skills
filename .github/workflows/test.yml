@@ -1,0 +1,25 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install pytest
+      - run: python -m pytest -q
+      - name: Example lab passes validation
+        run: python skills/ccna-lab-builder/scripts/lab_validator.py skills/ccna-lab-builder/examples/two-site-ospf
+      - name: Hardened example passes the auditor
+        run: python skills/network-config-auditor/scripts/audit.py skills/network-config-auditor/examples/hardened-router.cfg --fail-on low
+      - name: Packages are up to date
+        run: python tools/build_skills.py --check
