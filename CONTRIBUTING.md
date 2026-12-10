@@ -20,9 +20,3 @@ Thanks for helping. Network engineers and students are the best testers for this
 - `scripts/ios_parser.py` exists in both skills, because each skill must be self-contained. Edit one copy and copy it to the other. A test checks they match.
 - Keep `SKILL.md` under 500 lines. Put detail in `references/`.
 - After changing a skill, rebuild the packages: `python3 tools/build_skills.py`.
-- Test captures and emails are generated, not hand-edited: `pip install scapy` (dev only), then
-  `python3 tools/make_pcap_fixtures.py` and `python3 tools/make_email_fixtures.py`.
-- Never commit real captures or real emails from other people. Use the generators, or
-  anonymise thoroughly.
-- **Adding a phishing brand** is a one-line PR: add `"keyword": ("realdomain.com",)` to `BRANDS`
-  in `analyze_email.py`, plus a look-alike case in `tests/test_phishing.py`.

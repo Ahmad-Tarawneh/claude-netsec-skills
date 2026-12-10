@@ -2,16 +2,14 @@
 
 # 🛡️ claude-netsec-skills
 
-**Four Claude Skills for network engineers, security students and CCNA learners.**
-Audit router and firewall configs · Build Packet Tracer labs that work the first time ·
-Read packet captures without Wireshark · Catch phishing emails without clicking anything.
+**Claude Skills for network engineers, security students and CCNA learners.**
+Audit router and firewall configs like a pentester. Build Packet Tracer labs that work the first time.
 
 [![Tests](https://github.com/Ahmad-Tarawneh/claude-netsec-skills/actions/workflows/test.yml/badge.svg)](https://github.com/Ahmad-Tarawneh/claude-netsec-skills/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![Claude Skills](https://img.shields.io/badge/Claude-Skills-D97757)
-![Tests](https://img.shields.io/badge/tests-136%20passing-brightgreen)
 
 </div>
 
@@ -19,10 +17,11 @@ Read packet captures without Wireshark · Catch phishing emails without clicking
 
 ## Why this exists
 
-Ask any AI to "check my Cisco config", "what's in this pcap?" or "is this
-email a scam?" and you get confident answers with quiet mistakes: a wildcard
-mask that's off by one, an ACL line that can never be reached, a missed
-look-alike domain. In security, one wrong detail matters.
+Ask any AI to "check my Cisco config" or "make me a CCNA lab" and you get
+confident answers with quiet mistakes: a wildcard mask that's off by one, an
+OSPF area that doesn't match, an ACL line that can never be reached. In
+networking, one wrong number means nothing works, and the student or admin
+loses an evening finding out why.
 
 These skills pair Claude's explanations with **deterministic Python engines**
 for the parts that must be exactly right:
@@ -31,12 +30,8 @@ for the parts that must be exactly right:
 |---|---|---|
 | 🔍 **network-config-auditor** | Explains risk in plain English, reviews context, writes the fix plan | Parses the config, runs 40+ checks, finds **shadowed ACL/firewall rules**, scores the device, redacts secrets |
 | 🧪 **ccna-lab-builder** | Designs the topology, writes tasks, diagrams and troubleshooting stories | **Exact VLSM math** and **cross-device validation** of every config before you see it |
-| 📡 **pcap-analyzer** | Tells the story of the traffic and what to do next | Parses pcap/pcapng itself (no Wireshark), finds **cleartext passwords, scans, ARP spoofing, DNS tunnelling, beaconing, reverse shells**, gives a Wireshark filter for each |
-| 🎣 **phishing-email-analyzer** | Gives a clear verdict and next steps, in your language | Checks SPF/DKIM/DMARC, **look-alike domains**, disguised links, risky attachments, callback scams and pressure language in 8 languages incl. **Arabic**, **offline**: never opens a link |
 
 No API keys. No dependencies. The scripts also run on their own and in CI.
-Every engine is **tested on real-world data**, not just examples. See
-[How it's tested](#-how-its-tested).
 
 ---
 
@@ -124,71 +119,12 @@ router-on-a-stick parents left shut down, and more.
 
 ---
 
-## 📡 Skill 3: PCAP Analyzer
+## 🧰 More skills by the same author
 
-Upload a `.pcap`/`.pcapng` from Wireshark, tcpdump or a firewall and ask
-*"what happened here?"*. No Wireshark install is needed: the engine reads the file itself.
-
-```text
-$ python3 pcap_analyze.py attack-lab.pcap
-524 packets · 96.8 KB · 246.1 s · 🔴 2 critical · 🟠 14 high · 🟡 2 medium · 🔵 2 low
-critical  ARP spoofing: 10.0.0.1 claimed by 2 MAC addresses
-critical  Command shell over the network
-high      Cleartext credentials: FTP login        user: bob · secret: h•••••• (7 chars)
-high      Port scan: 10.0.0.66 probed 100 ports on 10.0.0.10   (open: 22, 80)
-high      Possible DNS tunnelling via exfil-tunnel.net
-high      Beaconing: 10.0.0.50 → 203.0.113.80:8443 every ~29.9s
-...       Verify in Wireshark: ip.src == 10.0.0.66 && tcp.flags.syn == 1 && tcp.flags.ack == 0
-```
-
-- **Recovers logins** from FTP, Telnet, POP3, IMAP, SMTP AUTH, HTTP Basic, HTTP forms and SNMP communities (masked by default).
-- **Finds attacks:** port scans and sweeps, ARP spoofing and gateway hijack, DNS tunnelling and DGA lookups, C2 beaconing, malware check-ins, Metasploit shellcode, reverse shells, executable downloads, large uploads.
-- **Summarises traffic:** protocols, top talkers, conversations, DNS names, HTTPS sites (TLS SNI) and HTTP requests.
-- **Reads** pcap (µs/ns, both byte orders) and pcapng, over Ethernet, VLAN, Linux cooked v1/v2, raw IP and loopback.
-- **Gives a Wireshark display filter** for every finding, so you can verify it yourself.
-
----
-
-## 🎣 Skill 4: Phishing Email Analyzer
-
-Save the suspicious email as `.eml` (Gmail: ⋮ → *Download message*) and ask
-*"is this phishing?"*. It never opens links or attachments: a test blocks all
-network access during analysis to prove it.
-
-```text
-$ python3 analyze_email.py phish-arabic-bank.eml
-# 🔴 Likely phishing (risk score 100/100)
-From: بنك الإمارات دبي الوطني <alerts@emiratesnbd-ae-secure.com>
-Authentication: SPF softfail · DKIM none · DMARC fail
-🟠 DMARC failed
-🟠 Sender domain imitates Emirates NBD: emiratesnbd-ae-secure.com
-🟠 Pressure tactics: credentials, payment, threat, urgency
-   threat: "تم تعليق حسابك" · urgency: "عاجل" · credentials: "تحديث بياناتك"
-🟡 Shortened link (bit.ly)
-```
-
-- **Sender checks:** SPF/DKIM/DMARC, Reply-To hijack (CEO fraud), display-name tricks such as `"PayPal" <x@gmail.com>`, `lRS.GOV` and `Oᥙtlοok` with Greek and Tai Le letters.
-- **Look-alike domains:** `paypa1`, `rnicrosoft`, punycode `xn--pple`, brand names inside other domains, and look-alikes of **your own company's domain**.
-- **Link checks:** the text shows one site but the link goes to another; raw IPs, shorteners, free hosting and abuse of Bing/Google/LinkedIn redirectors.
-- **Attachments:** `invoice.pdf.exe`, macro documents, HTML/SVG login pages, password-protected archives, PDFs with JavaScript, and files whose real type doesn't match their name.
-- **Fake-invoice callback scams,** QR-code "quishing", and hidden **instructions aimed at AI assistants**.
-- **Pressure language** in English, Arabic, French, German, Portuguese, Spanish, Dutch and Italian.
-- **Knows regional brands:** UAE, GCC and Jordan banks, telecoms and government services (Emirates NBD, ADCB, FAB, e&, du, Aramex, UAE PASS, Salik, DEWA, Arab Bank…), plus around 100 global brands.
-
----
-
-## 🧪 How it's tested
-
-| Skill | Crafted tests | Real-world data |
-|---|---|---|
-| network-config-auditor | Insecure and hardened router, switch and server configs; ACL shadowing edge cases | – |
-| ccna-lab-builder | A working lab plus a copy with 6 planted faults (all 6 found); 200 random VLSM plans checked for overlap | A Layer 3 switch + EIGRP + NAT lab with no false alarms |
-| pcap-analyzer | An attack capture with 20 findings, a clean office capture with 0, and 7 file-format variants that must give identical results | **73 real captures** from *Practical Packet Analysis* ([chrissanders/packets](https://github.com/chrissanders/packets)): caught the real ARP poisoning, SYN scan, cleartext logins, RAT beaconing, CryptoWall C2, exploit kit and Metasploit reverse shell; 62 benign captures produced no alarms |
-| phishing-email-analyzer | 20 emails: 12 hard legitimate ones (Microsoft sign-in alert, password reset, "URGENT" deadline, sales email, Google Docs share, Arabic bill…) and 8 phishing; **20/20 correct** | **300 real emails** from the [phishing_pot](https://github.com/rf-peixoto/phishing_pot) honeypot: 0 crashes, 70% flagged (most of the rest are spam/casino promos, not phishing) |
-
-The real-world captures and emails are not redistributed here. The synthetic
-fixtures are regenerated with `tools/make_pcap_fixtures.py` and
-`tools/make_email_fixtures.py`.
+| Repo | What it does |
+|---|---|
+| 📡 [claude-pcap-analyzer](https://github.com/Ahmad-Tarawneh/claude-pcap-analyzer) | Reads packet captures without Wireshark: cleartext passwords, scans, ARP spoofing, DNS tunnelling, beaconing, reverse shells. Validated on 73 real captures |
+| 🎣 [claude-phishing-analyzer](https://github.com/Ahmad-Tarawneh/claude-phishing-analyzer) | Offline phishing email triage: SPF/DKIM/DMARC, look-alike domains, link and attachment tricks, Arabic and 7 more languages, UAE/GCC brands. Validated on 300 real phishing emails |
 
 ---
 
@@ -207,7 +143,7 @@ cp -r claude-netsec-skills/skills/* ~/.claude/skills/
 ```
 
 ### Claude.ai / Claude desktop app
-Download the `.skill` files you want from the
+Download `network-config-auditor.skill` and `ccna-lab-builder.skill` from the
 [`dist/`](dist) folder (or the latest release), then upload them where you
 manage skills in Claude's settings. Skills need code execution enabled.
 
@@ -217,8 +153,6 @@ Every engine is a single-file, standard-library Python 3.10+ script:
 python3 skills/network-config-auditor/scripts/audit.py router.cfg
 python3 skills/ccna-lab-builder/scripts/subnet_planner.py 192.168.1.0/24 Sales:50 IT:20 --links 2
 python3 skills/ccna-lab-builder/scripts/lab_validator.py my-lab-configs/
-python3 skills/pcap-analyzer/scripts/pcap_analyze.py capture.pcapng
-python3 skills/phishing-email-analyzer/scripts/analyze_email.py suspicious.eml
 ```
 
 ---
@@ -232,10 +166,6 @@ python3 skills/phishing-email-analyzer/scripts/analyze_email.py suspicious.eml
 - "Build a CCNA lab for EtherChannel and HSRP with a troubleshooting section"
 - "Subnet 10.20.0.0/22 for 5 departments of 200, 120, 60, 30 and 10 users plus 4 WAN links"
 - "My Packet Tracer lab doesn't work, here are my R1, R2 and SW1 configs" *(the validator finds the fault)*
-- "What happened in this capture? Any passwords or attacks?" *(attach a .pcapng)*
-- "My CTF gave me this pcap, find the flag traffic" *(attach it)*
-- "Is this email from my bank real?" *(attach the .eml)*
-- "هل هذا البريد احتيالي؟" *(attach the .eml: answers in Arabic)*
 
 ---
 
@@ -248,22 +178,13 @@ skills/
 │   ├── scripts/audit.py         # deterministic audit engine
 │   ├── references/              # IOS, iptables & multi-vendor checklists
 │   └── examples/                # insecure + hardened configs
-├── ccna-lab-builder/
-│   ├── SKILL.md
-│   ├── scripts/subnet_planner.py   # exact VLSM
-│   ├── scripts/lab_validator.py    # cross-device checks
-│   ├── references/                 # config blocks, verification, fault catalog, PT notes
-│   └── examples/two-site-ospf/     # full sample lab (+ a deliberately broken copy)
-├── pcap-analyzer/
-│   ├── scripts/pcap_analyze.py     # pcap/pcapng parser + detections
-│   ├── references/                 # detection catalog, investigation playbook
-│   └── examples/                   # attack-lab.pcap, normal-office.pcapng
-└── phishing-email-analyzer/
-    ├── scripts/analyze_email.py    # offline .eml analysis + verdict
-    ├── references/                 # checks & scoring, export guide, response steps
-    └── examples/                   # sample phishing and legitimate emails
-tests/                              # 136 pytest cases, run in CI on Python 3.10-3.13
-tools/                              # packaging and fixture generators
+└── ccna-lab-builder/
+    ├── SKILL.md
+    ├── scripts/subnet_planner.py   # exact VLSM
+    ├── scripts/lab_validator.py    # cross-device checks
+    ├── references/                 # config blocks, verification, fault catalog, PT notes
+    └── examples/two-site-ospf/     # full sample lab (+ a deliberately broken copy)
+tests/                              # 40+ pytest cases, run in CI on Python 3.10-3.13
 ```
 
 ## 🛣️ Roadmap
@@ -273,8 +194,6 @@ tools/                              # packaging and fixture generators
 - [ ] containerlab / CML topology export from the lab builder
 - [ ] IPv6 checks in the validator
 - [ ] Arabic translations of lab handouts
-- [ ] pcap: TCP stream reassembly, QUIC/HTTP3 metadata, SMB and Kerberos attack detection
-- [ ] Phishing: Outlook `.msg` support, more regional brands (send a PR with one line!)
 
 Ideas and PRs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
