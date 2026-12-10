@@ -1,0 +1,37 @@
+Return-Path: <sara.khalil@ajman.ac.ae>
+Received: from mail.sender.example (mail.sender.example [40.107.22.51]) by
+ mx.receiver.example with ESMTPS id 4f8a2b; Wed, 09 Dec 2026 08:30:00 +0000
+Received: from internal-relay.local ([10.1.2.3]) by mail.sender.example; Wed,
+ 09 Dec 2026 08:30:00 +0000
+Authentication-Results: mx.receiver.example; spf=pass
+ smtp.mailfrom=ajman.ac.ae; dkim=pass header.d=ajman.ac.ae; dmarc=pass
+ (p=REJECT) header.from=ajman.ac.ae
+From: Sara Khalil <sara.khalil@ajman.ac.ae>
+To: ahmad.student@ajman.ac.ae
+Subject: Notes from today's networking lab
+Date: Wed, 09 Dec 2026 08:30:00 +0000
+Message-ID: <20261209083000.85509@sender.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============8763129010258780001=="
+
+--===============8763129010258780001==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Ahmad,
+
+Attached are my notes from today's VLAN lab. The trunk config is on page 2. S=
+ee you Thursday.
+
+Sara
+
+--===============8763129010258780001==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="VLAN-lab-notes.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKMSAwIG9iaiA8PCAvVHlwZSAvQ2F0YWxvZyA+PiBlbmRvYmoKdHJhaWxlciA8PD4+
+CiUlRU9G
+
+--===============8763129010258780001==--

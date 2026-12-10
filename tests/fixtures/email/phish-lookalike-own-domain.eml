@@ -1,0 +1,23 @@
+Return-Path: <ap@gulfstar-tradlng.ae>
+Received: from mail.sender.example (mail.sender.example [45.137.21.9]) by
+ mx.receiver.example with ESMTPS id 4f8a2b; Wed, 09 Dec 2026 08:30:00 +0000
+Received: from internal-relay.local ([10.1.2.3]) by mail.sender.example; Wed,
+ 09 Dec 2026 08:30:00 +0000
+Authentication-Results: mx.receiver.example; spf=pass
+ smtp.mailfrom=gulfstar-tradlng.ae; dkim=none; dmarc=none
+From: Accounts Payable <ap@gulfstar-tradlng.ae>
+To: finance@gulfstar-trading.ae
+Subject: Updated bank details for invoice INV-2291
+Date: Wed, 09 Dec 2026 08:30:00 +0000
+Message-ID: <20261209083000.71730@sender.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please note our new bank details for all future payments. Kindly process the =
+payment today for invoice INV-2291 to the new account below.
+
+Regards,
+Accounts

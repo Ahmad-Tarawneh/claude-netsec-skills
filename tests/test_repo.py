@@ -19,8 +19,9 @@ def frontmatter(path: Path) -> dict:
     return out
 
 
-def test_two_skills_exist():
-    assert {p.name for p in SKILLS} == {"network-config-auditor", "ccna-lab-builder"}
+def test_all_skills_exist():
+    assert {p.name for p in SKILLS} == {"network-config-auditor", "ccna-lab-builder",
+                                        "pcap-analyzer", "phishing-email-analyzer"}
 
 
 def test_skill_frontmatter():

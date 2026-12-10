@@ -1,0 +1,33 @@
+Return-Path: <no-reply@m365-account-alerts.com>
+Received: from mail.sender.example (mail.sender.example [172.245.3.9]) by
+ mx.receiver.example with ESMTPS id 4f8a2b; Wed, 09 Dec 2026 08:30:00 +0000
+Received: from internal-relay.local ([10.1.2.3]) by mail.sender.example; Wed,
+ 09 Dec 2026 08:30:00 +0000
+Authentication-Results: mx.receiver.example; spf=pass
+ smtp.mailfrom=m365-account-alerts.com; dkim=pass
+ header.d=m365-account-alerts.com; dmarc=none
+From: Microsoft 365 <no-reply@m365-account-alerts.com>
+To: ahmad@example.ae
+Subject: Action required: re-register MFA within 24 hours
+Date: Wed, 09 Dec 2026 08:30:00 +0000
+Message-ID: <20261209083000.19360@sender.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============8229169963142683746=="
+
+--===============8229169963142683746==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<p>Your multi-factor authentication expires today. Scan the QR code below wit=
+h your
+        phone to keep access to your mailbox.</p><img src=3D"cid:qr1">
+
+--===============8229169963142683746==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="qr.png"
+MIME-Version: 1.0
+
+iVBORw0KGgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+--===============8229169963142683746==--

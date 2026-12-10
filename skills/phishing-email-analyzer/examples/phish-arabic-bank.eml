@@ -1,0 +1,23 @@
+Return-Path: <alerts@emiratesnbd-ae-secure.com>
+Received: from mail.sender.example (mail.sender.example [103.151.4.2]) by
+ mx.receiver.example with ESMTPS id 4f8a2b; Wed, 09 Dec 2026 08:30:00 +0000
+Received: from internal-relay.local ([10.1.2.3]) by mail.sender.example; Wed,
+ 09 Dec 2026 08:30:00 +0000
+Authentication-Results: mx.receiver.example; spf=softfail
+ smtp.mailfrom=emiratesnbd-ae-secure.com; dkim=none; dmarc=fail
+From: =?utf-8?b?2KjZhtmDINin2YTYpdmF2KfYsdin2Kog2K/YqNmKINin2YTZiNi32YbZig==?=
+ <alerts@emiratesnbd-ae-secure.com>
+To: ahmad@example.ae
+Subject: =?utf-8?b?2LnYp9is2YQ6INiq2YUg2KrYudmE2YrZgiDYrdiz2KfYqNmD?=
+Date: Wed, 09 Dec 2026 08:30:00 +0000
+Message-ID: <20261209083000.24042@sender.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PGRpdiBkaXI9InJ0bCI+PHA+2LnYstmK2LLZiiDYp9mE2LnZhdmK2YTYjDwvcD48cD7YqtmFINiq
+2LnZhNmK2YIg2K3Ys9in2KjZgyDYqNiz2KjYqCDZhti02KfYtyDYutmK2LEg2YXYudiq2KfYry4g
+2YrYsdis2YkKICAgICAgICDYqtit2K/ZitirINio2YrYp9mG2KfYqtmDINiu2YTYp9mEIDI0INiz
+2KfYudipINmE2KrYrNmG2Kgg2KXZitmC2KfZgSDYqNi32KfZgtiq2YMuPC9wPgogICAgICAgIDxh
+IGhyZWY9Imh0dHBzOi8vYml0Lmx5LzNlbmJkLXZlcmlmeSI+2KrYrdiv2YrYqyDYp9mE2KjZitin
+2YbYp9iqINin2YTYotmGPC9hPjwvZGl2Pgo=

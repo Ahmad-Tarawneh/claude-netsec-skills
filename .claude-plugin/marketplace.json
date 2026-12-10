@@ -6,17 +6,19 @@
   },
   "metadata": {
     "description": "Claude skills for network engineers, security students and CCNA learners",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "netsec-skills",
-      "description": "Network config security auditor (Cisco IOS, iptables + manual checklists for ASA, MikroTik, pfSense, FortiGate, Junos) and a CCNA lab builder with exact VLSM planning and cross-device config validation",
+      "description": "Network config security auditor, CCNA lab builder, packet capture (pcap) analyzer and offline phishing email analyzer: zero-dependency engines tested on real-world data",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/network-config-auditor",
-        "./skills/ccna-lab-builder"
+        "./skills/ccna-lab-builder",
+        "./skills/pcap-analyzer",
+        "./skills/phishing-email-analyzer"
       ]
     }
   ]

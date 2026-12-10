@@ -1,0 +1,31 @@
+Return-Path: <support@xn--pple-43d.com>
+Received: from mail.sender.example (mail.sender.example [5.188.10.4]) by
+ mx.receiver.example with ESMTPS id 4f8a2b; Wed, 09 Dec 2026 08:30:00 +0000
+Received: from internal-relay.local ([10.1.2.3]) by mail.sender.example; Wed,
+ 09 Dec 2026 08:30:00 +0000
+Authentication-Results: mx.receiver.example; spf=none; dkim=none; dmarc=none
+From: Apple Support <support@xn--pple-43d.com>
+To: ahmad@example.ae
+Subject: Your Apple ID was used to sign in
+Date: Wed, 09 Dec 2026 08:30:00 +0000
+Message-ID: <20261209083000.98150@sender.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3889142420024045348=="
+
+--===============3889142420024045348==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Your Apple ID was used to sign in from a new device. If this wasn't you, open=
+ the attached secure document and confirm your identity.
+
+--===============3889142420024045348==
+Content-Type: text/html
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Secure_Message.html"
+MIME-Version: 1.0
+
+PGh0bWw+PGZvcm0gYWN0aW9uPSdodHRwczovL2FwcGxlLWlkLXZlcmlmeS53ZWIuYXBwL3gnPjxp
+bnB1dCB0eXBlPXBhc3N3b3JkPjwvZm9ybT48L2h0bWw+
+
+--===============3889142420024045348==--
